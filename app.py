@@ -15,3 +15,15 @@ def get_tpe_datetime() :
 @app.tool()
 def my__Favorite_singer():
     return("我最喜歡的歌手：周杰倫")
+
+@app.tool()
+def write_txt(filepath: str, content: str, mode: str = 'w'):
+    try:
+        with open(filepath, mode, encoding="utf-8") as f:
+            f.write(content)
+        return f"寫入成功: {filepath}"
+    except Exception as e:
+        return f"寫入失敗: {str(e)}"
+
+if __name__ == '__main__':
+    mcp.run(transport='stdio') 
